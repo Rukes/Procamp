@@ -32,8 +32,11 @@ services:
       SYSTEM_SMTP_USER: ${SYSTEM_SMTP_USER}
       SYSTEM_SMTP_PASS: ${SYSTEM_SMTP_PASS}
       SYSTEM_SMTP_FROM: ${SYSTEM_SMTP_FROM}
+    # Jen loopback + docker bridge gateway (nginx běží v Dockeru a chodí přes 172.21.0.1).
+    # „PORT:PORT“ by Docker otevřel do internetu mimo firewall — přímý HTTP přístup přes IP mimo nginx.
     ports:
-      - "3001:3001"
+      - "127.0.0.1:3001:3001"
+      - "172.21.0.1:3001:3001"
 
   admin:
     build:
@@ -45,8 +48,11 @@ services:
         VITE_HCAPTCHA_SITE_KEY: ${VITE_HCAPTCHA_SITE_KEY}
         VITE_COMMIT_HASH: ${VITE_COMMIT_HASH:-unknown}
     restart: unless-stopped
+    # Jen loopback + docker bridge gateway (nginx běží v Dockeru a chodí přes 172.21.0.1).
+    # „PORT:PORT“ by Docker otevřel do internetu mimo firewall — přímý HTTP přístup přes IP mimo nginx.
     ports:
-      - "3000:80"
+      - "127.0.0.1:3000:80"
+      - "172.21.0.1:3000:80"
 
   form:
     build:
@@ -57,8 +63,11 @@ services:
         VITE_HCAPTCHA_SITE_KEY: ${VITE_HCAPTCHA_SITE_KEY}
         VITE_GA_ID: ${VITE_GA_ID:-}
     restart: unless-stopped
+    # Jen loopback + docker bridge gateway (nginx běží v Dockeru a chodí přes 172.21.0.1).
+    # „PORT:PORT“ by Docker otevřel do internetu mimo firewall — přímý HTTP přístup přes IP mimo nginx.
     ports:
-      - "3002:80"
+      - "127.0.0.1:3002:80"
+      - "172.21.0.1:3002:80"
 
 volumes:
   db_data:
