@@ -1,6 +1,8 @@
 packages:
   - "apps/*"
   - "packages/*"
+# pnpm 10+ bez povolení nespustí instalační skripty (Prisma) a build v Dockeru spadne — stejně jako v Nexusu
+dangerouslyAllowAllBuilds: true
 
 settings:
   minimumReleaseAge: "0 seconds"
